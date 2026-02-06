@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Deyq Browser</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="brandLogo" src="assets/logo.png" alt="Deyq" />
+      </div>
+
+      <button class="sideBtn primary" id="btnNewTab">+ Neuer Tab</button>
+      <button class="sideBtn" id="btnGX">GX Control</button>
+      <button class="sideBtn" id="btnSettings">Settings</button>
+
+      <div class="spacer"></div>
+      <div class="miniStatus" id="apiStatus"></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="tabs" id="tabs"></div>
+
+        <div class="nav">
+          <button class="navBtn" id="back" title="Zurück">←</button>
+          <button class="navBtn" id="forward" title="Vor">→</button>
+          <button class="navBtn" id="reload" title="Neu laden">⟲</button>
+
+          <div class="omniboxWrap">
+            <span class="omniboxIcon">⌕</span>
+            <input class="omnibox" id="omnibox" placeholder="Suche oder URL eingeben…" />
+          </div>
+
+          <button class="goBtn" id="go">Go</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div id="internalHost" class="internalHost"></div>
+        <div id="viewHost" class="viewHost"></div>
+      </section>
+
+      <div class="gxPanel" id="gxPanel" hidden>
+        <div class="gxHeader">
+          <div class="gxTitle">GX Control</div>
+          <button id="closeGX" class="gxClose">✕</button>
+        </div>
+        <div class="gxBody">
+          <div class="gxBlock">
+            <div class="gxLabel">RAM Limiter (Demo UI)</div>
+            <input type="range" min="0" max="100" value="50" />
+          </div>
+          <div class="gxBlock">
+            <div class="gxLabel">CPU Limiter (Demo UI)</div>
+            <input type="range" min="0" max="100" value="70" />
+          </div>
+          <div class="gxHint">
+            Nächster Schritt: echte Tab-Statistiken + Tab-Sleep + Kill Tab.
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
